@@ -6,9 +6,10 @@ A collection of agent definitions, skills, instructions, and templates for AI-as
 
 | Path | Purpose |
 |------|---------|
-| `.claude/agents/` | Software architect and technical analyst agent definitions |
+| `.claude/agents/` | Software architect, technical analyst, and technical writer agent definitions |
 | `.claude/skills/software-architecture-design/` | ADD 3.0 design workflow, principles, technology defaults, and document templates |
 | `.claude/skills/architecture-decision-record/` | Skill and template for standalone architecture decision records |
+| `.claude/skills/software-architecture-documentation/` | Guidance for documenting the current-state software architecture |
 | `.claude/skills/gather-project-context/` | Instructions and skill for preparing a technical context summary |
 | `.claude/config/variables.md` | Project path and name variables used by the workflows |
 | `docs/context/PRD.md` | Starter placeholder for product requirements; replace it with project-specific requirements |
@@ -33,12 +34,14 @@ The workflow maintains a process-state file in `docs/architecture/` so work can 
 
 Use the Architecture Decision Record skill directly to create, review, or supersede a standalone ADR without running the full ADD workflow. Accepted decisions should be superseded by a new ADR rather than rewritten.
 
+Use the Technical Writer agent to document the current-state architecture, architecture views, and verified as-built behavior. Current-state architecture documents include at least one Mermaid diagram, normally a system-context view. Its responsibilities are separate from the Software Architect agent: the architect owns the ADD Architecture Design Document and design decisions; the writer documents the system as it exists today, using approved designs and ADRs as references but verifying claims against current implementation evidence.
+
 ## Optional activities and outputs
 
 - **Prioritise design inputs** with stakeholders when a project has many inputs or multiple iterations; use the agreed priorities to sequence the work.
 - **Run a proof of concept or experiment** when a significant design assumption is uncertain and can be tested. Time-box it, define a hypothesis and measurable success criteria, and record results and limitations as decision evidence.
 - The **Architecture Design Document** is the primary required output. An implementation-facing **Development Specification** is optional; it should describe the selected option and link back to the design document.
-- After implementation, update the **Architecture Description, model, or release documentation** to reflect the as-built system.
+- After implementation, use the Technical Writer workflow to update the **current-state architecture description**, model, or release documentation to reflect verified as-built behavior.
 
 ## Companion resource
 
