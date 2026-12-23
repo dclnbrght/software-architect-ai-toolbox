@@ -8,6 +8,7 @@
 |-------|-------|
 | **Mode** | Mode 1 / Mode 2 / Mode 3 |
 | **Output Mode** | Standard / Extended |
+| **Decision Record Mode** | embedded / separate-adr |
 | **Started** | YYYY-MM-DD HH:MM |
 | **Last Updated** | YYYY-MM-DD HH:MM |
 | **Status** | In Progress / Complete |
@@ -34,6 +35,7 @@
 | PRD / Requirements | `{PROJECTS-PATH}/context/PRD.md` |
 | Software Architecture Standards | |
 | Design Document | `{PROJECTS-PATH}/architecture/{PROJECT-NAME}-software-design.md` |
+| Decision Records for Iterations | N/A (embedded) / `{PROJECTS-PATH}/architecture/decisions/` (separate-adr) |
 
 ## Notes
 

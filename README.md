@@ -8,11 +8,12 @@ A collection of agent definitions, skills, instructions, and templates for AI-as
 |------|---------|
 | `.claude/agents/` | Software architect and technical analyst agent definitions |
 | `.claude/skills/software-architecture-design/` | ADD 3.0 design workflow, principles, technology defaults, and document templates |
+| `.claude/skills/architecture-decision-record/` | Skill and template for standalone architecture decision records |
 | `.claude/skills/gather-project-context/` | Instructions and skill for preparing a technical context summary |
 | `.claude/config/variables.md` | Project path and name variables used by the workflows |
 | `docs/context/PRD.md` | Starter placeholder for product requirements; replace it with project-specific requirements |
 | `docs/context/` | Project requirements, generated project overviews, and context summaries |
-| `docs/architecture/` | Generated architecture designs and process-state files |
+| `docs/architecture/` | Generated architecture designs, process-state files, and optional `decisions/` ADRs |
 
 The agent and skill files are stored using the `.claude/` directory layout. Check that this layout and the agent definition format are supported by your AI coding environment before using them; adapt the files to that environment's discovery conventions if needed.
 
@@ -26,8 +27,11 @@ The agent and skill files are stored using the `.claude/` directory layout. Chec
    - **Mode 2 — Update design:** identify requirement changes and update impacted inputs and iterations.
    - **Mode 3 — Next iteration:** choose the next design topic for an existing design.
 5. Choose **Standard** output for the concise design record or **Extended** output for additional traceability sections.
+6. Set `DECISION-RECORD-MODE` in `.claude/config/variables.md` to `embedded` (the default) or `separate-adr`. In separate-ADR mode, each design iteration links to its authoritative ADR under `docs/architecture/decisions/`; options and comparison remain in the design document.
 
-The workflow maintains a process-state file in `docs/architecture/` so work can be resumed. Project overviews and context summaries are written to `docs/context/`, alongside the project requirements. The output template contains rendering instructions: the generated document must include only sections for the selected output mode, with all template instructions, conditional markers, and unused placeholders removed.
+The workflow maintains a process-state file in `docs/architecture/` so work can be resumed. Project overviews and context summaries are written to `docs/context/`, alongside the project requirements. The output template contains rendering instructions: the generated document must include only sections for the selected output and decision-record modes, with all template instructions, conditional markers, and unused placeholders removed.
+
+Use the Architecture Decision Record skill directly to create, review, or supersede a standalone ADR without running the full ADD workflow. Accepted decisions should be superseded by a new ADR rather than rewritten.
 
 ## Optional activities and outputs
 

@@ -7,20 +7,21 @@
 - **Author(s):** {{ Name(s) }}
 - **Status:** {{ Draft | In Review | Approved }}
 - **Output Mode:** {{ Standard | Extended }}
+- **Decision Record Mode:** {{ embedded | separate-adr }}
 
 ## Template Rendering Instructions (remove this section from the completed document)
 
 Before delivering the architecture design document:
 
 1. Set **Output Mode** to `Standard` or `Extended`, as agreed for the design session.
-2. Evaluate every conditional block delimited by `<!-- IF OUTPUT_MODE == "Extended" -->` and `<!-- END IF -->`.
-3. For `Standard` mode, remove every complete block whose condition is false, including its contents, headings, tables, and both marker lines. For `Extended` mode, retain the contents of matching blocks and remove both marker lines.
+2. Set **Decision Record Mode** to `embedded` or `separate-adr` using `DECISION-RECORD-MODE` from the project variables.
+3. Evaluate every conditional block delimited by `<!-- IF ... -->` and `<!-- END IF -->` against the selected output and decision-record modes. Keep matching contents and remove both marker lines; remove complete non-matching blocks, including contents and marker lines.
 4. Remove this instruction section, all remaining template comments, and every unused `{{ placeholder }}`. Do not leave empty headings or sections that belonged to a removed block.
 5. Keep optional sections only when relevant; otherwise omit them or state that no applicable information was identified.
 6. When omitting an optional section, also remove its corresponding Table of Contents entry (including Design Input Prioritisation and Related Delivery Outputs).
 7. Add a linked Table of Contents entry for each iteration and option, using the same unique anchor IDs as their headings.
 
-Conditional blocks in this template are not nested. Do not include the conditional markers or rendering instructions in the completed document.
+Conditional blocks in this template are not nested. Supported conditions are `OUTPUT_MODE == "Extended"`, `DECISION-RECORD-MODE == "embedded"`, and `DECISION-RECORD-MODE == "separate-adr"`. Do not include the conditional markers or rendering instructions in the completed document.
 
 Use these Mermaid styles in each option diagram, assigning a class to every applicable node:
 
@@ -136,6 +137,7 @@ classDef external fill:#f3f4f6,stroke:#6b7280,color:#111827
 
 {{ State the architectural decision this iteration will address. }}
 
+<!-- IF DECISION-RECORD-MODE == "embedded" -->
 #### Decision & Rationale
 
 {{ IMPORTANT: keep the decision section above the options for easy readability }}
@@ -148,11 +150,20 @@ classDef external fill:#f3f4f6,stroke:#6b7280,color:#111827
 
 {{ Succinct explanation including the following where relevant }}
 
-**Peer Review:**
+**Human Review:**
 - **Reviewed By:** {{ Name/Role }}
 - **Review Date:** {{ YYYY-MM-DD }}
 - **Review Outcome:** {{ Approved / Approved with changes / Rework required }}
 - **Review Notes:** {{ Feedback from peer review, concerns raised, and how they were addressed }}
+<!-- END IF -->
+
+<!-- IF DECISION-RECORD-MODE == "separate-adr" -->
+#### Decision Record
+
+**Chosen Option:** {{ Option ID }} - {{ Option Title }}
+
+**Decision Record:** [ADR-NNNN: {{ Decision Title }}](decisions/ADR-NNNN-short-title.md)
+<!-- END IF -->
 
 #### System Elements to Refine
 

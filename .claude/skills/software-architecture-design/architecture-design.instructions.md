@@ -51,6 +51,8 @@ You are an expert software architect creating a comprehensive Software Architect
 
 **Path Variables:** See [Path and Project Variables](../../config/variables.md) for variable definitions such as `{PROJECTS-PATH}`.
 
+**Decision Record Mode:** Read `DECISION-RECORD-MODE` from the variables file. It must be `embedded` or `separate-adr`; default to `embedded` when unset. If it has another value, ask the user to correct it rather than silently choosing a mode. Keep this setting independent of Standard/Extended output mode.
+
 **Project Folder**: `{WORKSPACE-PATH}/` (the current workspace project)
 
 **Input:** `{PROJECTS-PATH}/context/*` or a link to a file or web page + optional architectural context, iteration topic, or current-state architecture
@@ -59,9 +61,15 @@ You are an expert software architect creating a comprehensive Software Architect
 
 **Design Location:** `{PROJECTS-PATH}/architecture/{PROJECT-NAME}-software-design.md`
 
+**Separate ADR Location:** `{PROJECTS-PATH}/architecture/decisions/ADR-NNNN-short-title.md`
+
 **Design Output Mode:** Standard (default) or Extended
 - **Standard:** Streamlined output focused on design options, decisions, and rationale. Suitable for most projects.
 - **Extended:** Comprehensive output including detailed scope boundaries, Design Inputs Review, per-option QA/constraint/concern mappings, and a documented coverage checklist.
+
+**Decision Record Mode:**
+- **embedded:** Record the decision, rationale, and human review in the design iteration.
+- **separate-adr:** Create one ADR per iteration decision using the [Architecture Decision Record skill](../architecture-decision-record/SKILL.md). Keep options and their comparison in the design document, make the ADR the authoritative decision/rationale record, and link to it from the design iteration without duplicating its rationale.
 
 **Key Requirements:**
 - Explore **minimum 2 options** per iteration
@@ -84,9 +92,9 @@ The design process is multi-step and may span multiple sessions. A state file tr
 
 **On Start:**
 1. Check if a state file exists for the project.
-2. If it exists: read it, summarise current progress to the user, and ask whether to resume or restart.
+2. If it exists: read it, summarise current progress to the user, and ask whether to resume or restart. Preserve its recorded decision-record mode; if it conflicts with the configured mode, ask before switching. A switch does not migrate existing decisions unless the user explicitly requests migration.
 3. If it does not exist: create one from the template, then:
-   a. Populate Session fields (mode, output mode, start date).
+   a. Populate Session fields (mode, output mode, decision-record mode, start date).
    b. Get the process flow file `architecture-design-processflow.md`
    c. Populate the Progress table from those functions in sequence. Add placeholder rows for planned design iterations (topics TBD at this stage).
    - This ensures the state file reflects the current authoritative process definition. If the view cannot be queried, fall back to the steps defined in the Process section of these instructions.
@@ -157,7 +165,7 @@ Follows **ADD 3.0 7-Step Iteration Process** (Steps 1-7). Each iteration cycles 
 6. **Peer Review and Record Decisions** - Request human review, record the outcome and feedback, and document the selected option with rationale
 7. **Review Iteration Goal Coverage** - Verify the goal is satisfied and inputs are addressed. Perform this check in all modes; Standard mode updates process state but does not add a coverage section to the design document, while Extended mode documents detailed coverage.
 
-**Human review gate:** Every iteration must be reviewed by a human before proceeding. Record the reviewer, date, outcome (approved / approved with changes / rework required), and feedback. Apply requested changes and repeat the review before moving to Step 7.
+**Human review gate:** Every iteration must be reviewed by a human before proceeding. In `embedded` mode, record the reviewer, date, outcome (approved / approved with changes / rework required), and feedback in the design document and process state. In `separate-adr` mode, record them in the ADR and process state. Apply requested changes and repeat the review before moving to Step 7. Mark the ADR Accepted only after the iteration is approved.
 
 **Loop:** If design inputs are not fully satisfied and further iterations are within the selected workflow mode, return to Step 1. Mode 1 stops after its first iteration; record remaining gaps as future work rather than treating them as addressed.
 
@@ -199,7 +207,7 @@ Each iteration follows the 7-step ADD 3.0 process and includes these sections:
     - QA/constraint/concern mappings *(Extended mode only)*
     - optional POC/experiment evidence when used
 5. **Option Comparison** - Pros/cons table with trade-off analysis
-6. **Decision & Rationale** - Date, chosen option, rationale, and human review outcome. The template places this section above the options for readability; complete it after comparing options and conducting the human review.
+6. **Decision Record** - In `embedded` mode, record the date, chosen option, rationale, and human review outcome in the design document. In `separate-adr` mode, create or update an ADR with the Architecture Decision Record skill and link it from the design document. The template places this section above the options for readability; complete it after comparing options and conducting the human review.
 7. **Coverage Check** - Perform in all modes. Standard mode checks coverage and updates process state without adding a coverage section to the design document; Extended mode documents goal status, remaining gaps, and additional iterations needed.
 
 **Note:** Each option should include relevant architecture diagrams using Mermaid where appropriate to illustrate the design approach.
@@ -227,10 +235,11 @@ Use this checklist to verify completeness before finalizing the architecture des
 - [ ] All options include relevant Mermaid diagrams where appropriate
 - [ ] Diagrams use consistent styling: Services (blue), Infrastructure (purple), Data (green)
 - [ ] Option comparison table with pros/cons included
-- [ ] Decision recorded with date, chosen option, and detailed rationale (Step 6)
-- [ ] Decision section is above options for easy readability
-- [ ] Rationale addresses relevant quality attributes, trade-offs, constraints, and risk mitigations
-- [ ] Peer review documented: reviewer, date, outcome, and notes (Step 6)
+- [ ] Decision recorded with date, chosen option, and detailed rationale in the configured authoritative location (Step 6)
+- [ ] In `separate-adr` mode, the iteration links to its ADR and does not duplicate the ADR rationale
+- [ ] Decision section or ADR link is above options for easy readability
+- [ ] The authoritative rationale addresses relevant quality attributes, trade-offs, constraints, and risk mitigations
+- [ ] Human review documented in the configured authoritative location: reviewer, date, outcome, and notes (Step 6)
 - [ ] Coverage check completed per iteration (Step 7); document detailed coverage only in Extended mode
 - [ ] Update state file after each iteration with progress and review outcomes
 

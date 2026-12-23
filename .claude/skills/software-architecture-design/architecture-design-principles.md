@@ -20,7 +20,7 @@ These are the high-level architecture design principles to follow when working o
 ## 2. Decisions
 
 - Delay important decisions to the **last responsible moment**, but no longer. Waiting too long increases the cost of change.
-- **Document every significant decision** and the rationale behind it. Create Architecture Decision Records (ADRs) embedded within the design document.
+- **Document every significant decision** and the rationale behind it. By default, record decisions within the design document; when `DECISION-RECORD-MODE` is `separate-adr`, create a separate Architecture Decision Record (ADR) and link it from the design document.
 - Record what was *not* chosen, and why, this context is as valuable as the chosen option.
 
 **Why:** Undocumented decisions are lost to time. Future engineers (and future you) need the reasoning, not just the outcome.

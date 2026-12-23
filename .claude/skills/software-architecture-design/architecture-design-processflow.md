@@ -1,6 +1,6 @@
 ```mermaid
 flowchart TD
-    start(["Start"]) --> mode["Select workflow mode and output mode"]
+    start(["Start"]) --> mode["Select workflow mode, output mode,<br/>and decision-record mode"]
     mode --> stateExists{"Process state exists?"}
     stateExists -- Yes --> resume{"Resume or restart?"}
     stateExists -- No --> initialize["Create state file from template"]
@@ -24,12 +24,16 @@ flowchart TD
     pocDecision -- Yes --> poc["Run time-boxed POC/experiment<br/>record hypothesis, scope, success criteria, results"]
     pocDecision -- No --> step5
     poc --> step5["Step 5: Document options, diagrams,<br/>and any validation evidence"]
-    step5 --> step6["Step 6: Record decision and rationale<br/>Place this section before the options"]
-    step6 --> humanReview["Request human review of this design iteration"]
+    step5 --> step6["Step 6: Record decision in configured mode"]
+    step6 --> decisionMode{"Decision-record mode?"}
+    decisionMode -- Embedded --> embeddedDecision["Record chosen option, rationale,<br/>and review in design document"]
+    decisionMode -- "Separate ADR" --> separateDecision["Create/update ADR and link it<br/>from the design iteration"]
+    embeddedDecision --> humanReview["Request human review of this design iteration"]
+    separateDecision --> humanReview
     humanReview --> reviewOutcome{"Human review outcome?"}
-    reviewOutcome -- Approved --> recordApproval["Record reviewer, date, outcome, and feedback"]
-    reviewOutcome -- "Approved with changes" --> recordChanges["Record requested changes and feedback"]
-    reviewOutcome -- "Rework required" --> recordRework["Record rework outcome and feedback"]
+    reviewOutcome -- Approved --> recordApproval["Record reviewer, date, outcome, and feedback<br/>in decision record and process state;<br/>mark separate ADR Accepted"]
+    reviewOutcome -- "Approved with changes" --> recordChanges["Record requested changes and feedback;<br/>keep separate ADR Proposed"]
+    reviewOutcome -- "Rework required" --> recordRework["Record rework outcome and feedback;<br/>keep separate ADR Proposed"]
     recordApproval --> step7
     recordChanges --> applyChanges["Apply requested changes"]
     applyChanges --> step4
@@ -59,6 +63,7 @@ flowchart TD
     principles[("Architecture design principles")] -. "apply throughout" .-> step4
     standards[("Technology stack standards")] -. "load at start; use as defaults" .-> step4
     template[("Architecture design template")] -. "produce" .-> designDoc
+    adrTemplate[("ADR skill and template")] -. "use in separate-ADR mode" .-> separateDecision
     designDoc -. "optional, implementation-facing detail" .-> devSpec[("Development Specification<br/>selected option only; link to design")]
     designDoc -. "after implementation" .-> archDescription[("Update Architecture Description / Model<br/>and release documentation to as-built state")]
 ```

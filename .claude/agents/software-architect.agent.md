@@ -47,3 +47,4 @@ When a task matches a skill below, read the skill's `SKILL.md` to load full inst
 | Skill | SKILL.md | When to Activate |
 |-------|----------|-----------------|
 | **Software Architecture Design** | `../skills/software-architecture-design/SKILL.md` | Creating, updating, or iterating on a software architecture design document |
+| **Architecture Decision Records** | `../skills/architecture-decision-record/SKILL.md` | Creating, reviewing, or superseding a standalone architecture decision record |

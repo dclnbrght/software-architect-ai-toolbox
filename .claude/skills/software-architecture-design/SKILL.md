@@ -31,3 +31,7 @@ See [architecture-design.instructions.md](architecture-design.instructions.md) f
 ## Design Principles & Conventions
 
 See [architecture-design-principles.md](architecture-design-principles.md) for the Architecture Design Principles that must be applied during all design work. Load this file when starting any design task.
+
+## Decision Records
+
+Decision placement is configured by `DECISION-RECORD-MODE` in [the project variables](../../config/variables.md). The default is `embedded`; `separate-adr` records each iteration decision in an ADR and links it from the design document. For standalone ADR work, use the [Architecture Decision Record skill](../architecture-decision-record/SKILL.md).
