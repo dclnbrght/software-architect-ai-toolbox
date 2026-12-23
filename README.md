@@ -1,6 +1,6 @@
-# AI SDLC Toolbox
+# Software Architect AI Toolbox
 
-A collection of agent definitions, skills, instructions, and templates for AI-assisted software architecture work. The software design process uses Attribute Driven Design (ADD) 3.0 with project-specific adaptations and emphasizes explicit quality attributes, alternatives, trade-offs, and recorded decisions.
+A collection of agents, skills, instructions, and templates for AI-assisted software architecture work. The software design process uses Attribute Driven Design (ADD) 3.0 with project-specific adaptations and emphasizes explicit quality attributes, alternatives, trade-offs, and recorded decisions.
 
 More info here: [Attribute Driven Design in Software Architecture](https://declanbright.com/software-architecture-attribute-driven-design/)
 
