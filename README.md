@@ -2,19 +2,25 @@
 
 A collection of agent definitions, skills, instructions, and templates for AI-assisted software architecture work. The software design process uses Attribute Driven Design (ADD) 3.0 with project-specific adaptations and emphasizes explicit quality attributes, alternatives, trade-offs, and recorded decisions.
 
+More info here: [Attribute Driven Design in Software Architecture](https://declanbright.com/software-architecture-attribute-driven-design/)
+
 ## Repository contents
 
 | Path | Purpose |
 |------|---------|
 | `.claude/agents/` | Software architect, technical analyst, and technical writer agent definitions |
-| `.claude/skills/software-architecture-design/` | ADD 3.0 design workflow, principles, technology defaults, and document templates |
-| `.claude/skills/architecture-decision-record/` | Skill and template for standalone architecture decision records |
-| `.claude/skills/software-architecture-documentation/` | Guidance for documenting the current-state software architecture |
-| `.claude/skills/gather-project-context/` | Instructions and skill for preparing a technical context summary |
+| `.claude/skills/` | Skills for architecture design, ADRs, project-context gathering, and current-state architecture documentation |
 | `.claude/config/variables.md` | Project path and name variables used by the workflows |
-| `docs/context/PRD.md` | Starter placeholder for product requirements; replace it with project-specific requirements |
-| `docs/context/` | Project requirements, generated project overviews, and context summaries |
+| `docs/context/` | Project requirements, generated project overviews, and context summaries (includes a placeholder PRD) |
 | `docs/architecture/` | Generated architecture designs, process-state files, and optional `decisions/` ADRs |
+
+## Agents and associated skills
+
+| Agent | Responsibility | Associated skills |
+|-------|----------------|------------------|
+| [Software Architect](.claude/agents/software-architect.agent.md) | Leads ADD architecture design and its design decisions. Delegates project-context gathering to the Technical Analyst. | [Software Architecture Design](.claude/skills/software-architecture-design/SKILL.md); [Architecture Decision Record](.claude/skills/architecture-decision-record/SKILL.md) |
+| [Technical Analyst](.claude/agents/technical-analyst.agent.md) | Gathers and summarizes project context. | [Gather Project Context](.claude/skills/gather-project-context/SKILL.md) |
+| [Technical Writer](.claude/agents/technical-writer.agent.md) | Documents the verified current-state architecture. | [Software Architecture Documentation](.claude/skills/software-architecture-documentation/SKILL.md) |
 
 The agent and skill files are stored using the `.claude/` directory layout. Check that this layout and the agent definition format are supported by your AI coding environment before using them; adapt the files to that environment's discovery conventions if needed.
 
@@ -23,7 +29,7 @@ The agent and skill files are stored using the `.claude/` directory layout. Chec
 1. Make the agent and skill definitions available in the target project's workspace, following that environment's conventions.
 2. Use `docs/context/PRD.md` as the default requirements input. Instead of or alongside it, specify one or more relevant files in `docs/context/` (for example, a project brief or context summary) as inputs. Only the specified files are treated as design inputs; the workflow does not assume every file in the folder is relevant.
 3. In `.claude/config/variables.md`, use the active workspace as the default `WORKSPACE-PATH` and the workspace folder name as `PROJECT-NAME` (override either if needed). `PROJECTS-PATH` defaults to `{WORKSPACE-PATH}/docs`, keeping generated documentation under `docs/context/` and `docs/architecture/`.
-4. Ask the software architecture design skill to create a new design, update a design after requirements change, or add the next iteration. Provide the project name, the PRD or specific context file paths to use, and the required workflow mode:
+4. Ask the *software-architect* agent to create a new design, update a design after requirements change, or add the next iteration. Provide the project name, the PRD or specific context file paths to use, and the required workflow mode:
    - **Mode 1 — New design:** create the design inputs and first architecture iteration.
    - **Mode 2 — Update design:** identify requirement changes and update impacted inputs and iterations.
    - **Mode 3 — Next iteration:** choose the next design topic for an existing design.
@@ -34,7 +40,7 @@ The workflow maintains a process-state file in `docs/architecture/` so work can 
 
 Use the Architecture Decision Record skill directly to create, review, or supersede a standalone ADR without running the full ADD workflow. Accepted decisions should be superseded by a new ADR rather than rewritten.
 
-Use the Technical Writer agent to document the current-state architecture, architecture views, and verified as-built behavior. Current-state architecture documents include at least one Mermaid diagram, normally a system-context view. Its responsibilities are separate from the Software Architect agent: the architect owns the ADD Architecture Design Document and design decisions; the writer documents the system as it exists today, using approved designs and ADRs as references but verifying claims against current implementation evidence.
+Use the *technical-writer* agent to document the current-state architecture, architecture views, and verified as-built behavior. Current-state architecture documents include at least one Mermaid diagram, normally a system-context view. Its responsibilities are separate from the Software Architect agent: the architect owns the ADD Architecture Design Document and design decisions; the writer documents the system as it exists today, using approved designs and ADRs as references but verifying claims against current implementation evidence.
 
 ## Optional activities and outputs
 
