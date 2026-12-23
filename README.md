@@ -1,29 +1,41 @@
 # AI SDLC Toolbox
 
-This repo contains a set of prompts, instructions and templates to power up your SDLC with AI coding agents.
+A collection of agent definitions, skills, instructions, and templates for AI-assisted software architecture work. The software design process uses Attribute Driven Design (ADD) 3.0 with project-specific adaptations and emphasizes explicit quality attributes, alternatives, trade-offs, and recorded decisions.
 
-** WORK IN PROGRESS**
+## Repository contents
 
-## Table of Contents
+| Path | Purpose |
+|------|---------|
+| `.claude/agents/` | Software architect and technical analyst agent definitions |
+| `.claude/skills/software-architecture-design/` | ADD 3.0 design workflow, principles, technology defaults, and document templates |
+| `.claude/skills/gather-project-context/` | Instructions and skill for preparing a technical context summary |
+| `.claude/config/variables.md` | Project path and name variables used by the workflows |
+| `docs/context/PRD.md` | Starter placeholder for product requirements; replace it with project-specific requirements |
+| `docs/context/` | Project requirements, generated project overviews, and context summaries |
+| `docs/architecture/` | Generated architecture designs and process-state files |
 
-- [Software Design](#software-design)
-- [Threat Modelling](#threat-modelling)
+The agent and skill files are stored using the `.claude/` directory layout. Check that this layout and the agent definition format are supported by your AI coding environment before using them; adapt the files to that environment's discovery conventions if needed.
 
----
+## Using the software architecture design workflow
 
-### Software Design
+1. Make the agent and skill definitions available in the target project's workspace, following that environment's conventions.
+2. Replace the PRD placeholder in `docs/context/PRD.md` with project requirements, or provide paths to the project's existing requirements and architecture documentation.
+3. In `.claude/config/variables.md`, use the active workspace as the default `WORKSPACE-PATH` and the workspace folder name as `PROJECT-NAME` (override either if needed). `PROJECTS-PATH` defaults to `{WORKSPACE-PATH}/docs`, keeping generated documentation under `docs/context/` and `docs/architecture/`.
+4. Ask the software architecture design skill to create a new design, update a design after requirements change, or add the next iteration. Provide the project name, relevant input paths, and the required workflow mode:
+   - **Mode 1 — New design:** create the design inputs and first architecture iteration.
+   - **Mode 2 — Update design:** identify requirement changes and update impacted inputs and iterations.
+   - **Mode 3 — Next iteration:** choose the next design topic for an existing design.
+5. Choose **Standard** output for the concise design record or **Extended** output for additional traceability sections.
 
-Used to generate a software design document based on a set of requirements or a PRD. 
+The workflow maintains a process-state file in `docs/architecture/` so work can be resumed. Project overviews and context summaries are written to `docs/context/`, alongside the project requirements. The output template contains rendering instructions: the generated document must include only sections for the selected output mode, with all template instructions, conditional markers, and unused placeholders removed.
 
-The design approach follows the **Attribute Driven Design (ADD)** methodology, details on the process here: [Attribute Driven Design in Software Architecture](https://declanbright.com/software-architecture-attribute-driven-design/)
+## Optional activities and outputs
 
-#### Prompts
-- `/architecture-design-from-prd project: {PROJECT NAME}`
+- **Prioritise design inputs** with stakeholders when a project has many inputs or multiple iterations; use the agreed priorities to sequence the work.
+- **Run a proof of concept or experiment** when a significant design assumption is uncertain and can be tested. Time-box it, define a hypothesis and measurable success criteria, and record results and limitations as decision evidence.
+- The **Architecture Design Document** is the primary required output. An implementation-facing **Development Specification** is optional; it should describe the selected option and link back to the design document.
+- After implementation, update the **Architecture Description, model, or release documentation** to reflect the as-built system.
 
----
+## Companion resource
 
-### Threat Modelling
-
-See: [AI-Assisted Threat Modelling](https://github.com/dclnbrght/ai-assisted-threat-modelling)
-
----
+For a separate AI-assisted threat-modelling resource, see [AI-Assisted Threat Modelling](https://github.com/dclnbrght/ai-assisted-threat-modelling). Threat modelling is not configured as a complete in-repository workflow in this toolbox.
