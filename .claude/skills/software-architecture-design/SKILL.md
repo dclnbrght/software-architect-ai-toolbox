@@ -16,6 +16,10 @@ Creates and updates Software Architecture Design Documents using the **Attribute
 - Adding the next design iteration to an existing software architecture design document
 - Updating an existing software architecture design document in response to changed requirements
 
+## Design Inputs
+
+Use `{PROJECTS-PATH}/context/PRD.md` by default. Users may instead specify one or more files in `{PROJECTS-PATH}/context/`, or use specified context files alongside the PRD. Use only the files identified for the design; do not treat every file in the context folder as a design input automatically.
+
 ## Workflow Modes
 
 | Mode | Trigger |

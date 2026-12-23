@@ -21,9 +21,9 @@ The agent and skill files are stored using the `.claude/` directory layout. Chec
 ## Using the software architecture design workflow
 
 1. Make the agent and skill definitions available in the target project's workspace, following that environment's conventions.
-2. Replace the PRD placeholder in `docs/context/PRD.md` with project requirements, or provide paths to the project's existing requirements and architecture documentation.
+2. Use `docs/context/PRD.md` as the default requirements input. Instead of or alongside it, specify one or more relevant files in `docs/context/` (for example, a project brief or context summary) as inputs. Only the specified files are treated as design inputs; the workflow does not assume every file in the folder is relevant.
 3. In `.claude/config/variables.md`, use the active workspace as the default `WORKSPACE-PATH` and the workspace folder name as `PROJECT-NAME` (override either if needed). `PROJECTS-PATH` defaults to `{WORKSPACE-PATH}/docs`, keeping generated documentation under `docs/context/` and `docs/architecture/`.
-4. Ask the software architecture design skill to create a new design, update a design after requirements change, or add the next iteration. Provide the project name, relevant input paths, and the required workflow mode:
+4. Ask the software architecture design skill to create a new design, update a design after requirements change, or add the next iteration. Provide the project name, the PRD or specific context file paths to use, and the required workflow mode:
    - **Mode 1 — New design:** create the design inputs and first architecture iteration.
    - **Mode 2 — Update design:** identify requirement changes and update impacted inputs and iterations.
    - **Mode 3 — Next iteration:** choose the next design topic for an existing design.

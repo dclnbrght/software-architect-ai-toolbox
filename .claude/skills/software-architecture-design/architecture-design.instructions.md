@@ -29,21 +29,21 @@ You are an expert software architect creating a comprehensive Software Architect
 
 **Process:** Extract design inputs (Phase 1) → Only complete first iteration (typically "High-Level Architecture Pattern") → Verify quality checks
 
-**Inputs Required:** requirements or a path to a PRD, Scope (which iteration/s), Context (architectural concerns/constraints, existing architecture if any)
+**Inputs Required:** Requirements from the PRD by default, or one or more user-specified files in the context folder instead of or alongside the PRD; scope (which iteration/s); and relevant architectural context.
 
 ### Mode 2: Update Design Based on Requirements Changes
 **When:** The requirements or PRD have been updated and the architecture design needs to reflect those changes.
 
 **Process:** Identify changes → Update design inputs (add/modify UC/QA/CON/CRN) → Review impacted iterations → Update/create iterations (including diagrams within iterations) → Re-run quality checks. Avoid updates that are purely cosmetic or editorial.
 
-**Inputs Required:** path to current architecture design, requirements or path to updated PRD, Change summary (optional)
+**Inputs Required:** path to current architecture design; updated requirements from the PRD or one or more user-specified context files; change summary (optional)
 
 ### Mode 3: Next Design Iteration (Incremental Design)
 **When:** Working iteratively on existing architecture design, adding depth and design iterations over time.
 
 **Process:** Review current state → Determine next iteration topic → Ask user for selection → Execute iteration (including diagrams within iteration) → Verify quality checks
 
-**Inputs Required:** path to current architecture design, topic for next iteration, path to PRD (optional)
+**Inputs Required:** path to current architecture design, topic for next iteration, and PRD or user-specified context file(s) (optional)
 
 ---
 
@@ -55,7 +55,11 @@ You are an expert software architect creating a comprehensive Software Architect
 
 **Project Folder**: `{WORKSPACE-PATH}/` (the current workspace project)
 
-**Input:** `{PROJECTS-PATH}/context/*` or a link to a file or web page + optional architectural context, iteration topic, or current-state architecture
+**Default design input:** `{PROJECTS-PATH}/context/PRD.md`
+
+**Alternative or supplemental inputs:** Users may specify one or more files under `{PROJECTS-PATH}/context/` instead of or alongside the PRD, or provide links to relevant files or web pages. Use only files identified as design inputs; do not assume every file in the context folder is relevant or treat all of them as requirements. Ask only when required input is missing or inaccessible.
+
+Optional inputs include architectural context, iteration topic, or current-state architecture.
 
 **Design Output Template:** `templates/software-architecture-design-template.md`
 
